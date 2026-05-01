@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gulf Trading Goods Wholesale LLC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #CC0000;
+      --red-dark: #a30000;
+      --dark: #111111;
+      --dark2: #1a1a1a;
+      --dark3: #222222;
+      --grey: #f5f5f5;
+      --text: #333333;
+      --text-light: #666666;
+      --white: #ffffff;
+      --transition: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { display: block; width: 100%; object-fit: cover; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 3px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      border: none;
+      letter-spacing: 0.5px;
+    }
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+    }
+    .btn-red:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(204,0,0,0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+    }
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    /* ─── FADE-IN ANIMATIONS ─── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .fade-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ─── 1. TOP BAR ─── */
+    .topbar {
+      background: var(--red);
+      color: var(--white);
+      font-size: 13px;
+      padding: 8px 0;
+    }
+    .topbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .topbar a { color: var(--white); transition: opacity var(--transition); }
+    .topbar a:hover { opacity: 0.8; }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .topbar span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .topbar svg { flex-shrink: 0; }
+
+    /* ─── 2. NAVBAR ─── */
+    .navbar {
+      background: var(--dark);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--red);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+    .logo span { color: var(--white); font-weight: 400; font-size: 11px; display: block; letter-spacing: 2px; text-transform: uppercase; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      color: #ccc;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--red);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { margin-left: 10px; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+      transition: all var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--dark2);
+      padding: 20px;
+      gap: 16px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: #ccc;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 8px 0;
+      border-bottom: 1px solid #2a2a2a;
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--red); }
+
+    /* ─── 3. HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://picsum.photos/seed/industrial42/1600/900') center/cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,0.88) 0%, rgba(20,0,0,0.75) 60%, rgba(0,0,0,0.6) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 78px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--red);
+    }
+    .hero p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 520px;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.5);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── 4. FEATURE STRIP ─── */
+    .feature-strip {
+      background: var(--white);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.12);
+      position: relative;
+      z-index: 10;
+    }
+    .feature-strip .container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .feature-box {
+      padding: 32px 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      border-right: 1px solid #eee;
+      transition: background var(--transition);
+    }
+    .feature-box:last-child { border-right: none; }
+    .feature-box.red-bg {
+      background: var(--red);
+    }
+    .feature-box.red-bg .feature-icon { background: rgba(255,255,255,0.2); color: var(--white); }
+    .feature-box.red-bg h3, .feature-box.red-bg p { color: var(--white); }
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #fff0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--red);
+      flex-shrink: 0;
+    }
+    .feature-box h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--dark); }
+    .feature-box p { font-size: 13px; color: var(--text-light); line-height: 1.5; }
+    .feature-box:hover:not(.red-bg) { background: var(--grey); }
+
+    /* ─── 5. ABOUT ─── */
+    .about { padding: 100px 0; background: var(--white); }
+    .about .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .about-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--dark);
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+    .section-title em { font-style: normal; color: var(--red); }
+    .about p {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap img {
+      height: 480px;
+      border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .experience-badge {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      background: var(--red);
+      color: var(--white);
+      padding: 24px 28px;
+      border-radius: 4px;
+      box-shadow: 0 10px 30px rgba(204,0,0,0.4);
+    }
+    .experience-badge .num {
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .experience-badge .label { font-size: 13px; font-weight: 600; opacity: 0.9; }
+    .red-accent-tri {
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      width: 60px;
+      height: 60px;
+      background: var(--red);
+      clip-path: polygon(100% 0, 0 0, 100% 100%);
+    }
+
+    /* ─── 6. STATS ─── */
+    .stats-section {
+      background: var(--dark2);
+      padding: 90px 0;
+      text-align: center;
+    }
+    .stats-main-num {
+      font-size: clamp(60px, 8vw, 100px);
+      font-weight: 900;
+      color: var(--red);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .stats-main-text {
+      font-size: 18px;
+      color: rgba(255,255,255,0.8);
+      max-width: 500px;
+      margin: 0 auto 60px;
+      line-height: 1.6;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .stat-item { color: var(--white); }
+    .stat-num {
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .stat-num .counter { color: var(--white); }
+    .stat-label { font-size: 14px; color: rgba(255,255,255,0.6); }
+    .stats-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--red);
+      margin: 0 auto 16px;
+    }
+
+    /* ─── 7. WHY CHOOSE US ─── */
+    .why-section {
+      background: var(--dark3);
+      padding: 100px 0;
+    }
+    .why-section .section-title { color: var(--white); }
+    .why-section .section-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.55);
+      max-width: 580px;
+      margin: 0 auto 60px;
+      line-height: 1.7;
+      text-align: center;
+    }
+    .why-section .text-center { text-align: center; margin-bottom: 12px; }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .why-card {
+      background: rgba(255,255,255,0.04);
+      padding: 36px 28px;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+      cursor: default;
+    }
+    .why-card:hover {
+      background: rgba(204,0,0,0.12);
+      border-color: rgba(204,0,0,0.3);
+      transform: translateY(-4px);
+    }
+    .why-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(204,0,0,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--red);
+      margin-bottom: 16px;
+    }
+    .why-card h4 { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .why-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+    /* ─── 8. COMMUNITY ─── */
+    .community { padding: 100px 0; background: var(--white); }
+    .community .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .community-img-wrap {
+      position: relative;
+    }
+    .community-img-wrap img {
+      height: 460px;
+      border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+    .community-tri {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 80px;
+      height: 80px;
+      background: var(--red);
+      clip-path: polygon(0 0, 0 100%, 100% 100%);
+    }
+    .community h2 { margin-bottom: 20px; }
+    .community p {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .community-list {
+      margin-bottom: 32px;
+    }
+    .community-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    .community-list li::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--red);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ─── 9. SERVICES ─── */
+    .services { padding: 100px 0; background: var(--grey); }
+    .services .text-center { text-align: center; }
+    .services .section-sub {
+      font-size: 15px;
+      color: var(--text-light);
+      max-width: 560px;
+      margin: 0 auto 60px;
+      line-height: 1.7;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.14);
+    }
+    .service-card img { height: 200px; transition: transform 0.5s ease; }
+    .service-card:hover img { transform: scale(1.05); }
+    .service-img-wrap { overflow: hidden; }
+    .service-body { padding: 24px; }
+    .service-body h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    .service-body p {
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .learn-more {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap var(--transition);
+    }
+    .learn-more:hover { gap: 10px; }
+
+    /* ─── 10. CTA BANNER ─── */
+    .cta-banner {
+      position: relative;
+      padding: 120px 0;
+      text-align: center;
+      overflow: hidden;
+    }
+    .cta-banner-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://picsum.photos/seed/factory77/1600/700') center/cover no-repeat;
+    }
+    .cta-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.82);
+    }
+    .cta-banner-content { position: relative; z-index: 2; }
+    .cta-banner h2 {
+      font-size: clamp(30px, 4vw, 52px);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    .cta-banner p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 36px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ─── 11. HOW IT WORKS ─── */
+    .how-it-works { padding: 100px 0; background: var(--white); }
+    .how-it-works .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .how-img img { height: 520px; border-radius: 4px; box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+    .how-content .about-tag { margin-bottom: 12px; }
+    .accordion { margin-top: 32px; }
+    .accordion-item {
+      border-bottom: 1px solid #e5e5e5;
+    }
+    .accordion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      cursor: pointer;
+      user-select: none;
+    }
+    .accordion-header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .accordion-num {
+      width: 36px;
+      height: 36px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .accordion-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .accordion-arrow {
+      color: var(--red);
+      transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+    .accordion-item.open .accordion-arrow { transform: rotate(180deg); }
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+    }
+    .accordion-item.open .accordion-body { max-height: 200px; }
+    .accordion-body-inner {
+      padding: 0 0 20px 52px;
+    }
+    .accordion-body-inner p {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    /* ─── 12. TRUSTED BRANDS ─── */
+    .brands { padding: 80px 0; background: var(--white); border-top: 1px solid #eee; }
+    .brands .text-center { text-align: center; }
+    .brands h2 {
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 800;
+      color: var(--dark);
+      max-width: 560px;
+      margin: 0 auto 12px;
+    }
+    .brands-divider {
+      width: 50px;
+      height: 3px;
+      background: var(--red);
+      margin: 0 auto 50px;
+    }
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+    .brand-logo {
+      background: var(--grey);
+      border-radius: 4px;
+      padding: 22px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #999;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+      min-height: 70px;
+    }
+    .brand-logo:hover {
+      background: #fff0f0;
+      color: var(--red);
+      transform: scale(1.04);
+    }
+
+    /* ─── 13. NEWSLETTER BAR ─── */
+    .newsletter-bar {
+      background: var(--dark2);
+      padding: 30px 0;
+    }
+    .newsletter-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .newsletter-bar p {
+      color: rgba(255,255,255,0.8);
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .newsletter-bar span { color: var(--red); font-weight: 700; }
+
+    /* ─── 14. FOOTER ─── */
+    footer {
+      background: var(--dark);
+      padding: 72px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+      gap: 50px;
+      margin-bottom: 50px;
+    }
+    .footer-logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--red);
+      margin-bottom: 16px;
+    }
+    .footer-logo span { color: var(--white); font-size: 11px; font-weight: 400; display: block; letter-spacing: 2px; text-transform: uppercase; }
+    .footer-col p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 10px;
+    }
+    .footer-contact-item svg { flex-shrink: 0; margin-top: 2px; color: var(--red); }
+    .footer-contact-item a { color: rgba(255,255,255,0.6); transition: color var(--transition); }
+    .footer-contact-item a:hover { color: var(--red); }
+    .socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.6);
+      transition: background var(--transition), color var(--transition);
+    }
+    .social-btn:hover { background: var(--red); color: var(--white); }
+    .footer-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 24px;
+      position: relative;
+      padding-bottom: 12px;
+    }
+    .footer-heading::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 30px;
+      height: 2px;
+      background: var(--red);
+    }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      transition: color var(--transition), padding-left var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-links a::before {
+      content: '›';
+      color: var(--red);
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .footer-links a:hover { color: var(--red); padding-left: 4px; }
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .newsletter-form input {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 3px;
+      color: var(--white);
+      font-size: 13px;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.35); }
+    .newsletter-form input:focus { border-color: var(--red); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 22px 0;
+    }
+    .footer-bottom .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-bottom p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+    }
+    .footer-bottom a { color: var(--red); transition: opacity var(--transition); }
+    .footer-bottom a:hover { opacity: 0.8; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .brands-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+
+    @media (max-width: 768px) {
+      .topbar .container { justify-content: center; }
+      .topbar-right { display: none; }
+
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+
+      .feature-strip .container { grid-template-columns: 1fr; }
+      .feature-box { border-right: none; border-bottom: 1px solid #eee; }
+      .feature-box:last-child { border-bottom: none; }
+
+      .about .container,
+      .community .container,
+      .how-it-works .container { grid-template-columns: 1fr; gap: 40px; }
+
+      .about-img-wrap { order: -1; }
+      .about-img-wrap img, .community-img-wrap img, .how-img img { height: 300px; }
+      .experience-badge { bottom: 10px; left: 10px; padding: 16px 20px; }
+      .experience-badge .num { font-size: 32px; }
+
+      .stats-grid { grid-template-columns: 1fr; gap: 30px; }
+
+      .why-grid { grid-template-columns: 1fr 1fr; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .brands-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+
+      .newsletter-bar .container { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .why-grid { grid-template-columns: 1fr; }
+      .brands-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 38px; }
+      .hero-btns { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── 1. TOP BAR ─── -->
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span>
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+          Office No. 1180, Hareb Building, Port Saeed, Dubai, UAE
+        </span>
+      </div>
+      <div class="topbar-right">
+        <span>
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.25 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <a href="tel:+97144001234">+971 4 400 1234</a>
+        </span>
+        <span>
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <a href="mailto:info@gulftrading.ae">info@gulftrading.ae</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 2. NAVBAR ─── -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="logo">Gulf Trading<span>Goods Wholesale LLC</span></a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">Portfolio</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#about">Pages</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-red nav-cta">Get a Quote</a>
+      <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#how">Portfolio</a>
+      <a href="#contact">Contact Us</a>
+      <a href="#about">Pages</a>
+      <a href="#contact" class="btn btn-red" style="text-align:center;margin-top:8px;">Get a Quote</a>
+    </div>
+  </nav>
+
+  <!-- ─── 3. HERO ─── -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content fade-in">
+        <div class="hero-tag">Industrial &amp; Wholesale Trading</div>
+        <h1>Source. Supply. <em>Succeed.</em></h1>
+        <p>Gulf Trading Goods Wholesale LLC delivers reliable sourcing, supply chain solutions, and wholesale distribution across the UAE and beyond — built on 15+ years of industry expertise.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn btn-red">Contact Now</a>
+          <a href="#services" class="btn btn-outline">Our Services</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      Scroll
+    </div>
+  </section>
+
+  <!-- ─── 4. FEATURE STRIP ─── -->
+  <section class="feature-strip">
+    <div class="container">
+      <div class="feature-box fade-in">
+        <div class="feature-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+        </div>
+        <div>
+          <h3>Smart Solutions</h3>
+          <p>End-to-end wholesale supply strategies tailored to your business needs and scale.</p>
+        </div>
+      </div>
+      <div class="feature-box fade-in">
+        <div class="feature-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+        </div>
+        <div>
+          <h3>Production Ready</h3>
+          <p>Direct manufacturer connections ensuring quality goods delivered on schedule, every time.</p>
+        </div>
+      </div>
+      <div class="feature-box red-bg fade-in">
+        <div class="feature-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+        </div>
+        <div>
+          <h3>Free Consultation</h3>
+          <p>Get expert trade advice with no commitment — let us understand your supply needs first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 5. ABOUT ─── -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-text fade-left">
+        <div class="about-tag">Why Choose Us</div>
+        <h2 class="section-title">We Are The Leading Wholesale Trading Company <em>In The UAE.</em></h2>
+        <p>Gulf Trading Goods Wholesale LLC was founded in 2010 with a singular mission: to bridge the gap between global manufacturers and regional businesses through reliable, scalable wholesale trading solutions.</p>
+        <p>Headquartered in Dubai, we specialize in multi-sector goods procurement and distribution — serving 500+ companies across the GCC region with unmatched consistency and expertise. From foodstuff and electronics to construction materials and industrial equipment, we cover the full spectrum of wholesale needs.</p>
+        <a href="#services" class="btn btn-red" style="margin-top:12px;">Explore Services</a>
+      </div>
+      <div class="about-img-wrap fade-right">
+        <div class="red-accent-tri"></div>
+        <img src="https://picsum.photos/seed/warehouse55/700/600" alt="Gulf Trading Warehouse Operations" />
+        <div class="experience-badge">
+          <div class="num">15+</div>
+          <div class="label">Years of<br>Experience</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 6. STATS ─── -->
+  <section class="stats-section" id="stats">
+    <div class="container">
+      <div class="stats-main-num fade-in" data-target="500" data-suffix="+">0+</div>
+      <p class="stats-main-text fade-in">Companies From All Around The UAE &amp; GCC Trust Gulf Trading for Wholesale Excellence</p>
+      <div class="stats-divider fade-in"></div>
+      <div class="stats-grid">
+        <div class="stat-item fade-in">
+          <div class="stat-num"><span class="counter" data-target="320" data-suffix="K+">0</span></div>
+          <div class="stat-label">Deals Closed</div>
+        </div>
+        <div class="stat-item fade-in">
+          <div class="stat-num"><span class="counter" data-target="1200" data-suffix="+">0</span></div>
+          <div class="stat-label">Trusted Suppliers</div>
+        </div>
+        <div class="stat-item fade-in">
+          <div class="stat-num"><span class="counter" data-target="85" data-suffix="+">0</span></div>
+          <div class="stat-label">Awards Won</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 7. WHY CHOOSE US ─── -->
+  <section class="why-section">
+    <div class="container">
+      <div class="text-center fade-in">
+        <h2 class="section-title" style="color:var(--white);">Real Partners. Real Products. <em>Real Results.</em></h2>
+        <p class="section-sub">We operate with the highest standards across every aspect of our wholesale trading business, ensuring you get nothing but the best.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card fade-in">
+          <div class="why-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <h4>Revenue Growth</h4>
+          <p>Maximize margins with our competitive wholesale pricing and bulk procurement advantages.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h4>Market Analysis</h4>
+          <p>Data-driven insights to help you make informed procurement and trading decisions.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8l4 4-4 4M8 12h8"/></svg>
+          </div>
+          <h4>Target Oriented</h4>
+          <p>We align our services with your specific business goals and delivery requirements.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h4>Transparent</h4>
+          <p>Full visibility into pricing, sourcing, and supply chain processes at every step.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h4>Quality Assured</h4>
+          <p>Rigorous quality control at source and delivery, so you never compromise on standards.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h4>Prestigious</h4>
+          <p>Recognized with 85+ industry awards for excellence in wholesale and distribution.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h4>Environmentally Responsible</h4>
+          <p>Sustainable sourcing practices that reduce environmental impact across the supply chain.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          </div>
+          <h4>Confidential</h4>
+          <p>Strict confidentiality agreements protecting your business data and supplier relationships.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          </div>
+          <h4>24/7 Premium Support</h4>
+          <p>Round-the-clock dedicated account managers and logistics support for all our clients.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 8. COMMUNITY ─── -->
+  <section class="community">
+    <div class="container">
+      <div class="community-img-wrap fade-left">
+        <img src="https://picsum.photos/seed/port88/700/600" alt="Industrial Port Operations" />
+        <div class="community-tri"></div>
+      </div>
+      <div class="fade-right">
+        <div class="about-tag">Our Network</div>
+        <h2 class="section-title">Join our network of satisfied <em>wholesale clients.</em></h2>
+        <p>From small-medium enterprises to large-scale corporations, Gulf Trading serves clients across every sector. Our expanding partner network means better deals, faster delivery, and smarter sourcing for your business.</p>
+        <ul class="community-list">
+          <li>Access to 1,200+ vetted international suppliers</li>
+          <li>Priority allocation during high-demand periods</li>
+          <li>Dedicated account management team</li>
+          <li>Flexible payment and credit terms available</li>
+        </ul>
+        <a href="#contact" class="btn btn-red">Become a Partner</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 9. SERVICES ─── -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="text-center fade-in">
+        <div class="about-tag" style="display:inline-block;margin-bottom:12px;">What We Do</div>
+        <h2 class="section-title" style="margin-bottom:12px;">When you need experience, <em>we have it covered.</em></h2>
+        <p class="section-sub">Our multi-sector expertise spans the full range of wholesale goods, giving your business one trusted partner for all procurement needs.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div class="service-img-wrap">
+            <img src="https://picsum.photos/seed/food11/600/300" alt="Foodstuff Trading" />
+          </div>
+          <div class="service-body">
+            <h3>Foodstuff Trading</h3>
+            <p>Bulk procurement and distribution of dry goods, packaged foods, beverages, and perishables with cold-chain management across the UAE.</p>
+            <a href="#" class="learn-more">Learn More <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-img-wrap">
+            <img src="https://picsum.photos/seed/electronics22/600/300" alt="Electronics Supply" />
+          </div>
+          <div class="service-body">
+            <h3>Electronics Supply</h3>
+            <p>Consumer and industrial electronics wholesale — from components to finished products, sourced directly from certified manufacturers.</p>
+            <a href="#" class="learn-more">Learn More <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-img-wrap">
+            <img src="https://picsum.photos/seed/petroleum33/600/300" alt="Petroleum and Chemicals" />
+          </div>
+          <div class="service-body">
+            <h3>Petroleum &amp; Chemicals</h3>
+            <p>Licensed trading of petroleum byproducts, industrial lubricants, and specialty chemicals with full compliance documentation.</p>
+            <a href="#" class="learn-more">Learn More <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-img-wrap">
+            <img src="https://picsum.photos/seed/construction44/600/300" alt="Construction Materials" />
+          </div>
+          <div class="service-body">
+            <h3>Construction Materials</h3>
+            <p>Steel, cement, aggregates, and specialist building materials supplied at competitive wholesale volumes for contractors and developers.</p>
+            <a href="#" class="learn-more">Learn More <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-img-wrap">
+            <img src="https://picsum.photos/seed/solar55/600/300" alt="Green Energy Systems" />
+          </div>
+          <div class="service-body">
+            <h3>Green Energy Systems</h3>
+            <p>Solar panels, batteries, inverters and clean energy equipment — supplying the UAE's growing renewable energy sector at scale.</p>
+            <a href="#" class="learn-more">Learn More <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-img-wrap">
+            <img src="https://picsum.photos/seed/mfg66/600/300" alt="Industrial Manufacturing" />
+          </div>
+          <div class="service-body">
+            <h3>Industrial Manufacturing</h3>
+            <p>Heavy machinery, safety equipment, tools, and industrial components for manufacturing plants and large-scale operations.</p>
+            <a href="#" class="learn-more">Learn More <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 10. CTA BANNER ─── -->
+  <section class="cta-banner">
+    <div class="cta-banner-bg"></div>
+    <div class="cta-banner-overlay"></div>
+    <div class="container">
+      <div class="cta-banner-content fade-in">
+        <h2>Let's get your supply chain <em style="font-style:normal;color:var(--red);">moving.</em></h2>
+        <p>Partner with Gulf Trading today and experience wholesale procurement done right — from sourcing to delivery, we handle it all.</p>
+        <a href="#contact" class="btn btn-red">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 11. HOW IT WORKS ─── -->
+  <section class="how-it-works" id="how">
+    <div class="container">
+      <div class="how-img fade-left">
+        <img src="https://picsum.photos/seed/meeting77/700/650" alt="How Gulf Trading Works" />
+      </div>
+      <div class="how-content fade-right">
+        <div class="about-tag">How It Works</div>
+        <h2 class="section-title">When you need experience, <em>we have it covered.</em></h2>
+        <p style="font-size:15px;color:var(--text-light);line-height:1.7;margin-bottom:8px;">Our proven four-step process ensures seamless procurement from initial consultation through quality-assured delivery.</p>
+        <div class="accordion">
+          <div class="accordion-item open">
+            <div class="accordion-header">
+              <div class="accordion-header-left">
+                <div class="accordion-num">01</div>
+                <div class="accordion-title">Consultation When You Need</div>
+              </div>
+              <svg class="accordion-arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <p>Our trade consultants assess your specific sourcing requirements, market conditions, and budget to design the optimal procurement strategy.</p>
+                <a href="#contact" class="learn-more">Learn More <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-header-left">
+                <div class="accordion-num">02</div>
+                <div class="accordion-title">Create a Contract for Work</div>
+              </div>
+              <svg class="accordion-arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <p>We formalize agreements with clear terms on pricing, delivery schedules, and quality standards — protecting your business interests at every stage.</p>
+                <a href="#contact" class="learn-more">Learn More <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-header-left">
+                <div class="accordion-num">03</div>
+                <div class="accordion-title">Production &amp; Sourcing</div>
+              </div>
+              <svg class="accordion-arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <p>We engage our verified supplier network to source and consolidate your goods, coordinating production timelines and inventory allocation efficiently.</p>
+                <a href="#contact" class="learn-more">Learn More <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-header-left">
+                <div class="accordion-num">04</div>
+                <div class="accordion-title">Quality Control Before Delivery</div>
+              </div>
+              <svg class="accordion-arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <p>Every shipment undergoes our multi-point inspection and compliance verification before dispatch — your guarantee of consistent product quality.</p>
+                <a href="#contact" class="learn-more">Learn More <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 12. TRUSTED BRANDS ─── -->
+  <section class="brands">
+    <div class="container">
+      <div class="text-center fade-in">
+        <h2>Trusted by 500+ world-class brands and organizations of all sizes.</h2>
+        <div class="brands-divider"></div>
+      </div>
+      <div class="brands-grid">
+        <div class="brand-logo fade-in">Velocity</div>
+        <div class="brand-logo fade-in">Autoba</div>
+        <div class="brand-logo fade-in">Uxar</div>
+        <div class="brand-logo fade-in">Hexlab</div>
+        <div class="brand-logo fade-in">Goldfire</div>
+        <div class="brand-logo fade-in">EarthX</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 13. NEWSLETTER BAR ─── -->
+  <div class="newsletter-bar" id="contact">
+    <div class="container">
+      <p>Don't hesitate to <span>contact us</span> for more information about Gulf Trading services.</p>
+      <a href="mailto:info@gulftrading.ae" class="btn btn-red">Contact Us</a>
+    </div>
+  </div>
+
+  <!-- ─── 14. FOOTER ─── -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">Gulf Trading<span>Goods Wholesale LLC</span></div>
+          <p>Your trusted wholesale trading partner in the UAE since 2010. Delivering quality goods across all sectors with reliability and expertise.</p>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+            Office No. 1180, Hareb Building,<br>Port Saeed, Dubai, UAE
+          </div>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.25 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            <a href="tel:+97144001234">+971 4 400 1234</a>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <a href="mailto:info@gulftrading.ae">info@gulftrading.ae</a>
+          </div>
+          <div class="socials">
+            <a href="#" class="social-btn" aria-label="Facebook">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Twitter/X">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="LinkedIn">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Instagram">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Shipping &amp; Delivery</a></li>
+            <li><a href="#">Returns Policy</a></li>
+            <li><a href="#">Order Tracking</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Company</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#">Our Portfolio</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">News &amp; Blog</a></li>
+            <li><a href="#">Certifications</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Newsletter</h4>
+          <p>Subscribe to receive industry updates, new product availability, and exclusive wholesale offers directly to your inbox.</p>
+          <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+            <input type="email" placeholder="Your email address" required />
+            <button type="submit" class="btn btn-red">Subscribe Now</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2024 Gulf Trading Goods Wholesale LLC. All rights reserved.</p>
+        <p>Designed &amp; Built for <a href="#">Gulf Trading</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ─── HAMBURGER MENU ───
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // ─── SCROLL ANIMATIONS ───
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in, .fade-left, .fade-right').forEach((el, i) => {
+      el.style.transitionDelay = (i % 4) * 0.1 + 's';
+      observer.observe(el);
+    });
+
+    // ─── NUMBER COUNTERS ───
+    function animateCounter(el, target, suffix, duration = 2000) {
+      let start = 0;
+      const step = target / (duration / 16);
+      const timer = setInterval(() => {
+        start += step;
+        if (start >= target) {
+          start = target;
+          clearInterval(timer);
+        }
+        const display = target >= 1000 ? Math.floor(start).toLocaleString() : Math.floor(start);
+        el.textContent = display + suffix;
+      }, 16);
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Animate main counter
+          const mainNum = entry.target.querySelector('.stats-main-num');
+          if (mainNum && !mainNum.dataset.animated) {
+            mainNum.dataset.animated = '1';
+            const t = parseInt(mainNum.dataset.target);
+            const s = mainNum.dataset.suffix || '';
+            animateCounter(mainNum, t, s);
+          }
+          // Animate sub-counters
+          entry.target.querySelectorAll('.counter').forEach(counter => {
+            if (!counter.dataset.animated) {
+              counter.dataset.animated = '1';
+              const t = parseInt(counter.dataset.target);
+              const s = counter.dataset.suffix || '';
+              // Special display for K+
+              if (s.includes('K')) {
+                let start = 0;
+                const dur = 2000;
+                const step = t / (dur / 16);
+                const timer = setInterval(() => {
+                  start += step;
+                  if (start >= t) { start = t; clearInterval(timer); }
+                  counter.textContent = Math.floor(start) + s;
+                }, 16);
+              } else {
+                animateCounter(counter, t, s);
+              }
+            }
+          });
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const statsSection = document.querySelector('.stats-section');
+    if (statsSection) statsObserver.observe(statsSection);
+
+    // ─── ACCORDION ───
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const item = header.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // ─── NEWSLETTER SUBSCRIBE ───
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const input = e.target.querySelector('input');
+      const btn = e.target.querySelector('button');
+      btn.textContent = 'Subscribed!';
+      btn.style.background = '#1a7a1a';
+      input.value = '';
+      setTimeout(() => {
+        btn.textContent = 'Subscribe Now';
+        btn.style.background = '';
+      }, 3000);
+    }
+
+    // ─── NAVBAR SCROLL EFFECT ───
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.7)';
+      } else {
+        navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.5)';
+      }
+    });
+  </script>
+</body>
+</html>
